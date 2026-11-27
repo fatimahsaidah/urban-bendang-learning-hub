@@ -1,0 +1,4 @@
+import { NextRequest,NextResponse } from 'next/server';
+import { sql } from '@/lib/db';
+import { createStudentSession } from '@/lib/student-session';
+export async function POST(req:NextRequest){try{const body=await req.json();const name=String(body.fullName||'').trim().replace(/\s+/g,' ');if(name.length<2||name.length>150)return NextResponse.json({error:'Masukkan nama penuh antara 2 hingga 150 aksara.'},{status:400});const rows=await sql`INSERT INTO students(full_name) VALUES(${name}) ON CONFLICT (LOWER(TRIM(full_name))) DO UPDATE SET full_name=EXCLUDED.full_name RETURNING id,full_name`;const student=rows[0] as {id:number|string;full_name:string};await createStudentSession(student.id);await sql`INSERT INTO login_history(student_id) VALUES(${student.id})`;return NextResponse.json({student})}catch{return NextResponse.json({error:'Tidak dapat masuk. Semak DATABASE_URL, AUTH_SECRET dan jadual database.'},{status:500})}}
