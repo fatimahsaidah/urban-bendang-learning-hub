@@ -41,7 +41,7 @@ function cards(){return `
     <div class="card-bottom">
       <span class="tag">⭐ Baharu</span>
 
-      <a href="/urban-bendang/misi-padi.html"
+       <a href="/urban-bendang/Misi_Si_Padi_3D.html"
          target="_blank"
          rel="noopener noreferrer"
          style="background:#166534;
