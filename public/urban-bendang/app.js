@@ -19,7 +19,43 @@ function saveProgress(){
  saveQueue=task.then(()=>{});return task;
 }
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function cards(){return games.map(g=>`<article class="card"><div class="card-art" style="--tone:${g[5]}">${g[2]}</div><div class="card-body"><h3>${g[1]}</h3><p>${g[3]}</p><div class="game-mode-note">${g[4]}</div><div class="card-bottom"><span class="tag">${state.done[g[0]]?'✓ Selesai':'Sedia dimainkan'}</span><button data-game="${g[0]}">Main</button></div></div></article>`).join('')}
+function cards(){return `
+<article class="card">
+  <div class="card-art"
+       style="background:linear-gradient(135deg,#d9f99d,#fde68a);font-size:65px">
+    🌾
+  </div>
+
+  <div class="card-body">
+    <h3>Misi Si Padi 3D</h3>
+
+    <p>
+      Jelajah sawah padi dan bongkar
+      rahsia fotosintesis!
+    </p>
+
+    <div class="game-mode-note">
+      🎮 Pengembaraan 3D | 5 Stesen
+    </div>
+
+    <div class="card-bottom">
+      <span class="tag">⭐ Baharu</span>
+
+      <a href="/urban-bendang/misi-padi.html"
+         target="_blank"
+         rel="noopener noreferrer"
+         style="background:#166534;
+                color:white;
+                padding:10px 20px;
+                border-radius:12px;
+                text-decoration:none;
+                font-weight:bold;">
+        Main
+      </a>
+    </div>
+  </div>
+</article>
+` + games.map(g=>`<article class="card"><div class="card-art" style="--tone:${g[5]}">${g[2]}</div><div class="card-body"><h3>${g[1]}</h3><p>${g[3]}</p><div class="game-mode-note">${g[4]}</div><div class="card-bottom"><span class="tag">${state.done[g[0]]?'✓ Selesai':'Sedia dimainkan'}</span><button data-game="${g[0]}">Main</button></div></div></article>`).join('')}
 function progress(){const n=games.filter(g=>state.done[g[0]]).length;return `<section class="progress-panel" aria-label="Kemajuan permainan"><div class="progress-label"><span aria-hidden="true">🌱</span><b>Kemajuan Saya</b></div><div class="progress-steps" aria-hidden="true">${games.map(g=>`<i class="${state.done[g[0]]?'finished':''}">${state.done[g[0]]?'✓':''}</i>`).join('')}</div><span>${n} daripada 6 permainan selesai</span><a href="#pencapaian" class="progress-detail">Lihat rekod →</a></section>`}
 const lessons=[['🌱 Kenali benih','Pokok padi bermula daripada biji benih. Dengan keadaan yang sesuai, benih bercambah dan menghasilkan anak pokok.'],['☀️ Keperluan tanaman','Pokok padi memerlukan cahaya, air, udara dan nutrien untuk membesar. Keperluan air berubah mengikut peringkat pertumbuhan dan sistem penanaman.'],['💧 Jaga tanaman','Perhatikan daun, tanah dan bekalan air. Rumpai boleh bersaing dengan tanaman untuk sumber. Minta bimbingan guru sebelum menjalankan penjagaan tanaman.'],['🌾 Daripada padi kepada beras','Padi yang matang dituai. Padi diproses untuk membuang sekam dan menghasilkan beras. Beras dimasak menjadi nasi.'],['🍚 Hargai makanan','Ambil nasi mengikut keperluan. Jika masih lapar, tambah sedikit lagi. Elakkan mengambil makanan berlebihan yang akhirnya dibuang.']];
 function pageHeading(kicker,title,description){return `<div class="page-heading"><a class="back-link" href="#utama">← Kembali ke utama</a><div class="eyebrow">${kicker}</div><h1>${title}</h1><p class="muted">${description}</p></div>`}
