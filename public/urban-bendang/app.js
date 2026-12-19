@@ -63,7 +63,7 @@ function home(){const links=[['belajar','plant','Kenali Fotosintesis','Bagaimana
 function renderReflection(){main.innerHTML=pageHeading('FIKIR DAN CERITAKAN','Refleksi Saya','Sambung refleksi yang sama. Catatan terdahulu kamu dikekalkan.')+`<div class="reflection-layout"><aside class="reflection-guide panel"><div class="guide-icon">💭</div><h2>Berhenti seketika,<br>fikirkan pengalamanmu.</h2><p>Tidak perlu jawapan panjang. Ceritakan dengan kata-kata sendiri.</p><ul><li>Apakah perkara baharu yang saya pelajari?</li><li>Apakah bukti daripada aktiviti saya?</li><li>Apakah yang masih mengelirukan?</li><li>Apakah yang akan saya cuba selepas ini?</li></ul></aside><form class="panel reflection-editor" id="reflection-form"><div class="eyebrow">CATATAN PEMBELAJARAN</div><label for="reflection">Apa yang ingin kamu ceritakan?</label><textarea id="reflection" required maxlength="1500" placeholder="Hari ini saya belajar…">${escape(state.reflection)}</textarea><p class="note">Maksimum 1,500 aksara. Refleksi ini boleh dikemas kini selepas aktiviti seterusnya.</p><button>Simpan refleksi</button><p id="reflection-status" role="status" class="note"></p><a class="text-link" href="#pencapaian">Lihat pencapaian saya →</a></form></div>`;document.querySelector('#reflection-form').onsubmit=async e=>{e.preventDefault();state.reflection=document.querySelector('#reflection').value.trim();const saved=await saveProgress();const el=document.querySelector('#reflection-status');if(el)el.textContent=saved?'✓ Refleksi disimpan ke Neon.':'Refleksi ada dalam sesi ini. Belum disimpan ke Neon.'};}
 function renderPhotosynthesisLesson(){
   const videoId='R-aMSWAy7iY'
-  return pageHeading('SAINS TAHUN 4 · 30 MINIT','Bagaimanakah Pokok Padi Membuat Makanan?','Kenali fotosintesis melalui contoh pokok padi.')+`
+  return pageHeading('SAINS TAHUN 4','Bagaimanakah Pokok Padi Membuat Makanan?','Kenali fotosintesis melalui contoh pokok padi.')+`
 <section class="panel ub-foto-section">
   <h2>Objektif pembelajaran</h2>
   <p>Pada akhir pembelajaran, kamu dapat:</p>
@@ -74,50 +74,19 @@ function renderPhotosynthesisLesson(){
   </ol>
 </section>
 <section class="panel ub-foto-section">
-  <div class="eyebrow">01 · SET INDUKSI · 3 MINIT</div>
+  <div class="eyebrow">VIDEO PEMBELAJARAN</div>
   <h2>Tonton dan fikir</h2>
   <p>Bagaimanakah pokok padi mendapat makanan?</p>
   <iframe class="ub-foto-video" src="https://www.youtube-nocookie.com/embed/${videoId}" title="Misi Fotosintesis" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
   <p class="note">Jika video tidak dapat dimainkan di sini, <a href="https://youtu.be/${videoId}" target="_blank" rel="noopener noreferrer">tonton Misi Fotosintesis di YouTube ↗</a>.</p>
 </section>
 <section class="panel ub-foto-section">
-  <div class="eyebrow">02 · TEROKA KONSEP · 10 MINIT</div>
+  <div class="eyebrow">NOTA VISUAL</div>
   <h2>Infografik: Jom Kenali Fotosintesis</h2>
   <a href="/urban-bendang/nota-fotosintesis.webp" target="_blank" rel="noopener noreferrer" aria-label="Besarkan infografik fotosintesis dalam tab baharu">
-    <img class="ub-foto-image" src="/urban-bendang/nota-fotosintesis.webp" width="2048" height="1161" alt="Infografik pokok padi dengan empat keperluan dan dua hasil fotosintesis. Versi teks disediakan di bawah.">
+    <img class="ub-foto-image" src="/urban-bendang/nota-fotosintesis.webp" width="2048" height="1161" alt="Fotosintesis pada pokok padi memerlukan cahaya matahari, air, karbon dioksida dan klorofil. Proses ini menghasilkan glukosa dan oksigen.">
   </a>
-  <details class="lesson"><summary>Baca nota dalam bentuk teks</summary>
-    <p>Fotosintesis ialah proses tumbuhan membuat makanan sendiri menggunakan tenaga cahaya.</p>
-    <h3>Empat keperluan</h3>
-    <ul>
-      <li><b>Cahaya matahari:</b> Membekalkan tenaga.</li>
-      <li><b>Air:</b> Diserap oleh akar dan dibawa ke daun.</li>
-      <li><b>Karbon dioksida:</b> Gas daripada udara yang masuk ke daun.</li>
-      <li><b>Klorofil:</b> Bahan hijau dalam daun yang menyerap tenaga cahaya.</li>
-    </ul>
-    <h3>Dua hasil</h3>
-    <ul><li><b>Glukosa:</b> Gula yang menjadi makanan tumbuhan dan menyokong pertumbuhan.</li><li><b>Oksigen:</b> Gas yang terhasil dan boleh dibebaskan ke udara.</li></ul>
-  </details>
-</section>
-<section class="panel ub-foto-section">
-  <div class="eyebrow">03 · AKTIVITI INTERAKTIF · 15 MINIT</div>
-  <h2>Jom Fikir!</h2>
-  <p>Pokok padi mendapat air yang mencukupi tetapi berada di tempat gelap. Adakah air sahaja mencukupi untuk fotosintesis? Berikan alasan.</p>
-  <p>Gunakan <b>Misi Cahaya &amp; Fotosintesis</b> dalam Lembaran Kerja untuk menyemak kefahaman kamu.</p>
-  <a class="button-link" href="#lembaran">Buka Lembaran Kerja →</a>
-</section>
-<section class="panel ub-foto-section">
-  <div class="eyebrow">04 · KESIMPULAN · 2 MINIT</div>
-  <h2>Tiket keluar</h2>
-  <p>Lengkapkan ayat dalam ruang Refleksi: <b>Pokok padi memerlukan cahaya matahari kerana …</b></p>
-  <a class="button-link" href="#refleksi">Buka Refleksi →</a>
-</section>
-<details class="panel ub-foto-section">
-  <summary>Rancangan Pengajaran Harian (RPH)</summary>
-  <a href="/urban-bendang/rph-fotosintesis.webp" target="_blank" rel="noopener noreferrer" aria-label="Besarkan RPH dalam tab baharu">
-    <img class="ub-foto-image" src="/urban-bendang/rph-fotosintesis.webp" width="2048" height="1168" loading="lazy" alt="RPH Sains Tahun 4, Fotosintesis: set induksi 3 minit, teroka konsep 10 minit, aktiviti interaktif 15 minit dan kesimpulan 2 minit.">
-  </a>
-</details>`
+</section>`
 }
 
 function render(){if(!cloudReady){main.innerHTML='<p role="status">Memuatkan rekod pembelajaran…</p>';return}const page=location.hash.slice(1)||'utama';document.querySelector('#nav').innerHTML=menus.map(m=>`<a href="#${m[0]}" class="${page===m[0]?'active':''}" ${page===m[0]?'aria-current="page"':''}>${m[2]}</a>`).join('')+'<a href="/kelas">Bahan Cikgu</a>';document.title=(menus.find(m=>m[0]===page)?.[2]||'Pencapaian')+' | Urban Bendang';if(page==='utama'){main.innerHTML=home()}else if(page==='arena'){main.innerHTML=pageHeading('BELAJAR MELALUI PERMAINAN','Arena Permainan','Enam cara bermain: gesture, seret kad, siasatan, escape room, strategi bajet dan arked.')+`<div class="grid">${cards()}</div>`}else if(page==='belajar'){main.innerHTML=renderPhotosynthesisLesson()}else if(page==='misi'){main.innerHTML=pageHeading('BELAJAR DI LUAR SKRIN','Misi Bendang Sebenar','Perhatikan tanaman bersama guru. Catat apa yang benar-benar kamu lihat.')+`<div class="two"><section class="panel"><h3>Senarai misi</h3>${['Perhatikan warna dan keadaan daun','Ukur tinggi pokok dengan pembaris','Bincangkan perubahan dengan guru'].map((s,i)=>`<label class="check"><input type="checkbox" data-check="${i}" ${state.checks[i]?'checked':''}>${s}</label>`).join('')}</section><section class="panel"><form id="observation"><h3>Catatan tanaman</h3><label for="height">Tinggi pokok (cm)</label><input id="height" type="number" min="0" max="500" step="0.1" value="${escape(state.height)}" required><label for="observation-text">Apakah yang kamu perhatikan?</label><textarea id="observation-text" required maxlength="1500" placeholder="Contoh: Saya melihat satu daun baharu.">${escape(state.observation)}</textarea><button>Simpan catatan</button><p class="note">Semak status simpanan di bahagian atas. Rekod dikaitkan dengan murid yang sedang masuk.</p><div id="saved" role="status"></div></form></section></div><h2>Catatan tanaman saya</h2>${state.notes.length?state.notes.map(n=>`<div class="panel observation-note"><b>Tinggi: ${escape(n.height)} cm</b><p>${escape(n.text)}</p></div>`).join(''):'<p class="muted">Belum ada catatan. Mulakan dengan satu pemerhatian.</p>'}`;document.querySelector('#observation').onsubmit=async e=>{e.preventDefault();state.height=document.querySelector('#height').value;state.observation=document.querySelector('#observation-text').value.trim();if(!state.observation)return;if(state.notes.length>=500){document.querySelector('#saved').textContent='Had 500 catatan telah dicapai.';return}state.notes.push({height:state.height,text:state.observation});render();const saved=await saveProgress();const el=document.querySelector('#saved');if(el)el.textContent=saved?'Catatan disimpan ke Neon.':'Catatan ada dalam sesi ini. Belum disimpan ke Neon.'};document.querySelectorAll('[data-check]').forEach(c=>c.onchange=()=>{state.checks[+c.dataset.check]=c.checked;saveProgress()})}else if(page==='lembaran'){renderWorksheets()}else if(page==='refleksi'){renderReflection()}else if(page==='pencapaian'){main.innerHTML=pageHeading('LIHAT PERKEMBANGAN KAMU','Pencapaian Saya','Rekod aktiviti peribadi daripada hub ini.')+progress()+`<div class="two"><section class="panel"><h3>Aktiviti yang diselesaikan</h3>${games.map(g=>`<p>${state.done[g[0]]?'✅':'○'} ${g[1]} <span class="pill">${escape(state.done[g[0]]||'Belum selesai')}</span></p>`).join('')}</section><section class="panel"><h3>Jejak pembelajaran</h3><p>🌱 ${state.notes.length} catatan tanaman</p><p>📝 ${Object.values(state.worksheets).filter(w=>w.checked).length} daripada 3 lembaran disemak sendiri</p><p>💭 ${state.reflection?'Refleksi telah ditulis':'Refleksi belum ditulis'}</p><a class="button-link" href="#refleksi">Buka refleksi saya →</a><p class="note">Skor permainan ialah maklum balas aktiviti, bukan ukuran menyeluruh penguasaan.</p></section></div>`}else if(page==='guru'){main.innerHTML=pageHeading('RUANG GURU','Panduan fasilitator','Sokong pembelajaran melalui pemerhatian, perbincangan dan refleksi.')+`<p class="notice">Paparan ini ialah panduan sesi pembelajaran. Cikgu boleh melihat rekod kelas melalui dashboard selepas login cikgu.</p><div class="stat-grid"><div class="panel"><div class="number">${Object.keys(state.done).length}/6</div>Permainan selesai</div><div class="panel"><div class="number">${state.notes.length}</div>Catatan pemerhatian</div><div class="panel"><div class="number">${state.reflection?1:0}</div>Refleksi ditulis</div></div><section class="panel facilitator"><h3>Cadangan sesi pembelajaran</h3><ol><li>Buka Jom Kenali Padi bersama murid.</li><li>Pilih permainan yang sesuai dengan objektif pelajaran.</li><li>Bincangkan sebab di sebalik jawapan.</li><li>Lengkapkan lembaran kerja dan bincangkan jawapan terbuka.</li><li>Jalankan pemerhatian tanaman dan tulis refleksi.</li></ol><a class="button-link" href="#lembaran">Lihat lembaran kerja →</a><p class="note">Jawapan pilihan boleh disemak sendiri. Penjelasan murid dibincangkan bersama guru. Markah permainan bukan ukuran menyeluruh penguasaan.</p></section>`}else{location.hash='utama';return}}
