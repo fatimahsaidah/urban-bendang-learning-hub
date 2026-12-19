@@ -18,3 +18,11 @@ body{background:var(--cream);font-family:ui-rounded,'Trebuchet MS',system-ui,san
 @media print{body{background:white;color:#111;font:12pt/1.5 sans-serif}.site-header,#cloud-status,.site-footer,.skip-link,.page-heading,.worksheet-nav,.worksheet-toolbar,.worksheet-actions,#worksheet-status,.worksheet-reference,.answer-feedback,.worksheet-result,dialog{display:none!important}#main{max-width:none;padding:0;margin:0;min-height:0}.worksheet-layout{display:block}.worksheet-paper{border:0;box-shadow:none;padding:0}.print-brand,.print-identity{display:block;margin-bottom:20px}.worksheet-paper h2{font-size:22pt}.worksheet-question{break-inside:avoid}.worksheet-question textarea{height:140px;border:1px solid #888;color:#111}.worksheet-option{border:0;padding:4px 0}input[type=radio]{appearance:auto!important}.worksheet-paper .note{font-size:10pt}@page{size:A4;margin:16mm}}
 
 .student-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.student-name{font-size:13px;font-weight:700;max-width:170px;overflow-wrap:anywhere}.student-actions .button-link{background:transparent;color:var(--green);text-decoration:none}.student-actions .teacher-link{font-size:12px;padding:9px 12px}@media(max-width:1180px){.student-actions{margin-left:auto}}@media(max-width:540px){.student-actions{margin-left:0;gap:7px}.student-name{max-width:none;flex-basis:100%}.site-header #nav{order:3}}
+
+/* Fotosintesis dalam bahagian Belajar */
+.ub-foto-section{margin-block:0 1.25rem}
+.ub-foto-section ol,.ub-foto-section ul{padding-inline-start:1.35em}
+.ub-foto-section li+li{margin-block-start:.4rem}
+.ub-foto-image{display:block;width:100%;height:auto;margin-block:1rem;border-radius:.8rem}
+.ub-foto-section summary{cursor:pointer}
+.ub-foto-video{display:block;width:100%;max-width:48rem;aspect-ratio:16/9;border:0;border-radius:.8rem;background:#163d31}
