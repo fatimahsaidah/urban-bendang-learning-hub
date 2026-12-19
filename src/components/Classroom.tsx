@@ -1,7 +1,8 @@
 
 "use client";
+import { useHubLanguage } from "@/components/HubLanguage";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type Topic = {
   id: string;
@@ -35,6 +36,8 @@ type Quiz = {
 };
 
 export default function Classroom({ classroom = false }: { classroom?: boolean }) {
+  const { t: ui } = useHubLanguage();
+
   const [role, setRole] = useState<"choose" | "student">("choose");
   const [name, setName] = useState("");
   const [student, setStudent] = useState<{
@@ -50,7 +53,7 @@ export default function Classroom({ classroom = false }: { classroom?: boolean }
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function loadTopics() {
+  const loadTopics = useCallback(async () => {
     try {
       const response = await fetch("/api/topics");
 
@@ -59,12 +62,13 @@ export default function Classroom({ classroom = false }: { classroom?: boolean }
         setTopics(data.topics || []);
       }
     } catch {
-      setMessage("Could not load topics. Please refresh the page.");
+      setMessage(ui("Topik tidak dapat dimuatkan. Sila muat semula halaman.", "Could not load topics. Please refresh the page."));
     }
-  }
+  }, [ui]);
+
+  useEffect(() => { void loadTopics(); }, [loadTopics]);
 
   useEffect(() => {
-    void loadTopics();
     fetch('/api/student/session').then(async response=>{
       if(!response.ok)return;
       const data=await response.json();
@@ -87,14 +91,14 @@ export default function Classroom({ classroom = false }: { classroom?: boolean }
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Could not start.");
+        throw new Error(response.status === 400 ? ui("Masukkan nama penuh antara 2 hingga 150 aksara.","Enter a full name between 2 and 150 characters.") : ui("Tidak dapat memulakan pembelajaran.","Could not start learning."));
       }
 
       if(!classroom){location.assign('/hub');return;}
       setStudent(data.student);
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : "Could not start."
+        error instanceof Error ? error.message : ui("Tidak dapat memulakan pembelajaran.", "Could not start.")
       );
     } finally {
       setBusy(false);
@@ -132,12 +136,12 @@ try {
   data = JSON.parse(responseText);
 } catch {
   throw new Error(
-    `Quiz API returned invalid data. HTTP status: ${response.status}`
+    `${ui("Kuiz tidak dapat dimuatkan. Status HTTP: ", "Quiz API returned invalid data. HTTP status: ")}${response.status}`
   );
 }
 
       if (!response.ok) {
-        throw new Error(data.error || "Could not load quiz.");
+        throw new Error(data.error || ui("Kuiz tidak dapat dimuatkan.", "Could not load quiz."));
       }
 
       setQuiz(data);
@@ -145,7 +149,7 @@ try {
       setMessage(
         error instanceof Error
           ? error.message
-          : "Could not load quiz."
+          : ui("Kuiz tidak dapat dimuatkan.", "Could not load quiz.")
       );
     }
   }
@@ -173,7 +177,7 @@ try {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Could not submit quiz.");
+        throw new Error(data.error || ui("Kuiz tidak dapat dihantar.", "Could not submit quiz."));
       }
 
       setQuiz({
@@ -184,14 +188,14 @@ try {
       });
 
       setMessage(
-        `Score: ${data.correctAnswers}/${data.totalQuestions} ` +
-          `(${data.scorePercentage}%). This quiz cannot be retaken.`
+        `${ui("Markah: ", "Score: ")}${data.correctAnswers}/${data.totalQuestions} ` +
+          `(${data.scorePercentage}%). ${ui("Kuiz ini tidak boleh diulang.", "This quiz cannot be retaken.")}`
       );
     } catch (error) {
       setMessage(
         error instanceof Error
           ? error.message
-          : "Could not submit quiz."
+          : ui("Kuiz tidak dapat dihantar.", "Could not submit quiz.")
       );
     } finally {
       setBusy(false);
@@ -215,11 +219,11 @@ try {
 
       setMessage(
         response.ok
-          ? "Submission confirmation recorded."
-          : data.error || "Could not confirm."
+          ? ui("Pengesahan penghantaran telah direkodkan.", "Submission confirmation recorded.")
+          : data.error || ui("Pengesahan tidak berjaya.", "Could not confirm.")
       );
     } catch {
-      setMessage("Could not confirm activity submission.");
+      setMessage(ui("Penghantaran aktiviti tidak dapat disahkan.", "Could not confirm activity submission."));
     }
   }
 
@@ -233,7 +237,7 @@ try {
           </div>
 
           <p className="text-sm font-bold uppercase tracking-wider text-[var(--purple)]">
-            Welcome to
+            {ui("Selamat datang ke", "Welcome to")}
           </p>
 
           <h1 className="my-2 text-3xl font-bold">
@@ -250,13 +254,13 @@ try {
             >
               <span className="text-4xl">🎓</span>
               <h2 className="mt-4 text-xl font-bold">
-                Enter as Student
+                {ui("Masuk sebagai Murid", "Enter as Student")}
               </h2>
               <p className="mt-2 text-sm">
-                Read topics, complete quizzes and submit activities.
+                {ui("Baca topik, jawab kuiz dan hantar aktiviti.", "Read topics, complete quizzes and submit activities.")}
               </p>
               <span className="mt-5 inline-block font-bold">
-                Continue as student →
+                {ui("Teruskan sebagai murid →", "Continue as student →")}
               </span>
             </button>
 
@@ -266,13 +270,13 @@ try {
             >
               <span className="text-4xl">👩‍🏫</span>
               <h2 className="mt-4 text-xl font-bold">
-                Enter as Teacher
+                {ui("Masuk sebagai Guru", "Enter as Teacher")}
               </h2>
               <p className="mt-2 text-sm">
-                Manage learning topics, quizzes, activities and student reports.
+                {ui("Urus topik pembelajaran, kuiz, aktiviti dan laporan murid.", "Manage learning topics, quizzes, activities and student reports.")}
               </p>
               <span className="mt-5 inline-block font-bold">
-                Teacher login →
+                {ui("Log masuk guru →", "Teacher login →")}
               </span>
             </a>
           </div>
@@ -293,7 +297,7 @@ try {
               setMessage("");
             }}
           >
-            ← Back to role selection
+            {ui("← Kembali ke pilihan peranan", "← Back to role selection")}
           </button>
 
           <div className="mb-5 inline-flex rounded-2xl bg-[var(--lilac)] p-4 text-3xl">
@@ -301,18 +305,18 @@ try {
           </div>
 
           <p className="text-sm font-bold uppercase tracking-wider text-[var(--purple)]">
-            Student access
+            {ui("Akses murid", "Student access")}
           </p>
 
-          <h1 className="my-2 text-3xl font-bold">Ready to learn?</h1>
+          <h1 className="my-2 text-3xl font-bold">{ui("Sedia untuk belajar?", "Ready to learn?")}</h1>
 
           <p className="muted mb-7">
-            Enter your full name to open the learning topics.
+            {ui("Masukkan nama penuh untuk membuka topik pembelajaran.", "Enter your full name to open the learning topics.")}
           </p>
 
           <form onSubmit={start} className="space-y-4">
             <div>
-              <label className="label">Full name</label>
+              <label className="label">{ui("Nama penuh", "Full name")}</label>
               <input
                 className="field"
                 value={name}
@@ -327,12 +331,12 @@ try {
             )}
 
             <button className="btn w-full" disabled={busy}>
-              {busy ? "Please wait…" : "Start learning →"}
+              {busy ? ui("Sila tunggu…", "Please wait…") : ui("Mula belajar →", "Start learning →")}
             </button>
           </form>
 
           <p className="muted mt-5 text-xs">
-            Name-only entry does not verify identity.
+            {ui("Nama sahaja tidak mengesahkan identiti.", "Name-only entry does not verify identity.")}
           </p>
         </section>
       </main>
@@ -348,28 +352,28 @@ try {
             Urban Bendang Innovators
           </p>
           <h1 className="text-3xl font-bold">
-            Hello, {student.full_name} 👋
+            {ui("Hai,", "Hello,")} {student.full_name} 👋
           </h1>
           <p className="muted mt-2">
-            Learn a topic, take its quiz and complete the activity.
+            {ui("Pelajari topik, jawab kuiz dan lengkapkan aktiviti.", "Learn a topic, take its quiz and complete the activity.")}
           </p>
         </div>
 
-        <a className="secondary" href="/hub">Kembali ke Hub</a>
+        <a className="secondary" href="/hub">{ui("Kembali ke Hub", "Back to the Hub")}</a>
         <a className="secondary" href="/teacher/login">
-          Teacher login
+          {ui("Log masuk guru", "Teacher login")}
         </a>
       </header>
 
       {!topic ? (
         <>
-          <h2 className="mb-4 text-xl font-bold">Your topics</h2>
+          <h2 className="mb-4 text-xl font-bold">{ui("Topik kamu", "Your topics")}</h2>
 
           {!topics.length ? (
             <section className="panel p-8 text-center">
-              <h3 className="font-bold">No published topics yet</h3>
+              <h3 className="font-bold">{ui("Tiada topik diterbitkan", "No published topics yet")}</h3>
               <p className="muted mt-2">
-                Your teacher will publish lessons here.
+                {ui("Guru kamu akan menerbitkan bahan pembelajaran di sini.", "Your teacher will publish lessons here.")}
               </p>
             </section>
           ) : (
@@ -402,7 +406,7 @@ try {
                   <p className="muted mt-2">{item.description}</p>
 
                   <span className="mt-5 inline-block font-bold text-[var(--purple)]">
-                    Open topic →
+                    {ui("Buka topik →", "Open topic →")}
                   </span>
                 </button>
               ))}
@@ -420,7 +424,7 @@ try {
               setMessage("");
             }}
           >
-            ← All topics
+            {ui("← Semua topik", "← All topics")}
           </button>
 
           <h2 className="text-2xl font-bold">
@@ -431,9 +435,9 @@ try {
 
           <div className="mb-6 flex flex-wrap gap-2">
             {[
-              ["read", "📖 Read"],
-              ["quiz", "🧠 Quiz"],
-              ["activity", "✍️ Activity"],
+              ["read", ui("📖 Baca", "📖 Read")],
+              ["quiz", ui("🧠 Kuiz", "🧠 Quiz")],
+              ["activity", ui("✍️ Aktiviti", "✍️ Activity")],
             ].map(([value, label]) => (
               <button
                 key={value}
@@ -448,7 +452,7 @@ try {
           {/* Reading section */}
           {tab === "read" && (
             <article className="whitespace-pre-wrap leading-7">
-              {topic.content || "Lesson content has not been added yet."}
+              {topic.content || ui("Kandungan pembelajaran belum ditambah.", "Lesson content has not been added yet.")}
 
               {topic.image_url && (
                 <p>
@@ -458,13 +462,13 @@ try {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Open lesson resource ↗
+                    {ui("Buka bahan pembelajaran ↗", "Open lesson resource ↗")}
                   </a>
                 </p>
               )}
 
               <p className="muted mt-4 text-sm">
-                Reading is marked complete when you open this topic’s quiz.
+                {ui("Bacaan ditandakan lengkap apabila kamu membuka kuiz topik ini.", "Reading is marked complete when you open this topic’s quiz.")}
               </p>
             </article>
           )}
@@ -472,28 +476,26 @@ try {
           {/* Quiz section */}
           {tab === "quiz" && (
             !topic.quiz_id ? (
-              <p className="muted">No quiz is set up yet.</p>
+              <p className="muted">{ui("Kuiz belum disediakan.", "No quiz is set up yet.")}</p>
             ) : !quiz ? (
-              <p className="muted">Loading quiz…</p>
+              <p className="muted">{ui("Kuiz sedang dimuatkan…", "Loading quiz…")}</p>
             ) : quiz.alreadyAttempted ? (
               <div className="space-y-5">
                 <div className="rounded-2xl bg-[var(--mint)] p-5">
-                  <h3 className="text-xl font-bold">Quiz Review</h3>
+                  <h3 className="text-xl font-bold">{ui("Semakan Kuiz", "Quiz Review")}</h3>
 
                   <p className="mt-2">
-                    You have completed this quiz. You cannot retake it.
+                    {ui("Kamu telah melengkapkan kuiz ini. Kuiz ini tidak boleh diulang.", "You have completed this quiz. You cannot retake it.")}
                   </p>
 
                   <p className="mt-2 font-bold">
-                    Recorded score: {quiz.previousScore ?? 0}%
+                    {ui("Markah direkodkan:", "Recorded score:")} {quiz.previousScore ?? 0}%
                   </p>
                 </div>
 
                 {(quiz.review || []).length === 0 ? (
                   <p className="muted rounded-xl border border-[var(--line)] p-4">
-                    Your quiz review is not available. If you submitted this
-                    quiz before the review feature was added, your previous
-                    answers may not have been saved.
+                    {ui("Semakan kuiz ini tidak tersedia. Jika kuiz dihantar sebelum fungsi semakan diperkenalkan, jawapan terdahulu mungkin tidak disimpan.", "Your quiz review is not available. If you submitted this quiz before the review feature was added, your previous answers may not have been saved.")}
                   </p>
                 ) : (
                   (quiz.review || []).map((question, index) => {
@@ -522,22 +524,22 @@ try {
                         <div className="mt-4 space-y-3">
                           <div className="rounded-xl bg-[var(--lilac)] p-3">
                             <p className="text-sm font-semibold">
-                              Your answer
+                              {ui("Jawapan kamu", "Your answer")}
                             </p>
                             <p className="mt-1">
                               {selectedOption?.label ||
-                                "No answer submitted"}
+                                ui("Tiada jawapan dihantar", "No answer submitted")}
                             </p>
                           </div>
 
                           <div className="rounded-xl border border-green-500 p-3">
                             <p className="text-sm font-semibold text-green-700">
-                              Correct answer
+                              {ui("Jawapan betul", "Correct answer")}
                             </p>
                             <p className="mt-1">
                               {correctOption?.label ||
                                 question.correct_answer ||
-                                "Not available"}
+                                ui("Tidak tersedia", "Not available")}
                             </p>
                           </div>
 
@@ -548,7 +550,7 @@ try {
                                 : "font-semibold text-red-600"
                             }
                           >
-                            {isCorrect ? "✓ Correct" : "✗ Incorrect"}
+                            {isCorrect ? ui("✓ Betul", "✓ Correct") : ui("✗ Belum tepat", "✗ Incorrect")}
                           </p>
                         </div>
                       </article>
@@ -598,7 +600,7 @@ try {
                 ))}
 
                 <button className="btn" disabled={busy}>
-                  {busy ? "Submitting…" : "Submit quiz once"}
+                  {busy ? ui("Sedang dihantar…", "Submitting…") : ui("Hantar kuiz sekali", "Submit quiz once")}
                 </button>
               </form>
             )
@@ -608,12 +610,12 @@ try {
           {tab === "activity" && (
             <div className="space-y-4">
               <h3 className="text-xl font-bold">
-                {topic.activity_title || "Topic activity"}
+                {topic.activity_title || ui("Aktiviti topik", "Topic activity")}
               </h3>
 
               <p className="whitespace-pre-wrap leading-7">
                 {topic.activity_instructions ||
-                  "Activity instructions have not been added."}
+                  ui("Arahan aktiviti belum ditambah.", "Activity instructions have not been added.")}
               </p>
 
               {topic.drive_url && (
@@ -623,7 +625,7 @@ try {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Open Google Drive activity ↗
+                  {ui("Buka aktiviti Google Drive ↗", "Open Google Drive activity ↗")}
                 </a>
               )}
 
@@ -632,12 +634,12 @@ try {
                   className="secondary"
                   onClick={() => void confirmActivity()}
                 >
-                  I have submitted
+                  {ui("Saya telah hantar", "I have submitted")}
                 </button>
               </div>
 
               <p className="muted text-sm">
-                Confirmation does not verify the file upload.
+                {ui("Pengesahan ini tidak menyemak muat naik fail.", "Confirmation does not verify the file upload.")}
               </p>
             </div>
           )}
@@ -651,7 +653,7 @@ try {
       )}
 
       <footer className="muted mt-8 text-center text-xs">
-        Urban Bendang Innovators · Learning space
+        {ui("Urban Bendang Innovators · Ruang pembelajaran", "Urban Bendang Innovators · Learning space")}
       </footer>
     </main>
   );
