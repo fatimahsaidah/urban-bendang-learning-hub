@@ -9,7 +9,7 @@ function response(data: unknown, status=200, cookie?: string) {
 }
 function validWorksheets(w: any) {
   return w===undefined || (w && typeof w==='object' && !Array.isArray(w)
-    && Object.entries(w).every(([id,v]:[string,any])=>['benih','cahaya','makanan'].includes(id)
+    && Object.entries(w).every(([id,v]:[string,any])=>['benih','cahaya','cahaya-v2','makanan'].includes(id)
       && v && typeof v==='object' && typeof v.checked==='boolean'
       && Array.isArray(v.answers) && v.answers.length===3
       && v.answers.every((a:unknown)=>typeof a==='string'&&a.length<=600)
